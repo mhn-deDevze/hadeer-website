@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mhn-dedevze.github.io/hadeer-website/sitemap.xml
+Sitemap: https://customtentmakers.com/sitemap.xml

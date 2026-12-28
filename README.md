@@ -8,4 +8,4 @@ Static website for an awning and tent supplier in Riyadh (بيوت شعر، خي
 - `assets/img/`, `assets/video/` – project photos and videos
 
 No build step: open `index.html` or host the folder on any static host (GitHub Pages, Netlify, etc.).
-If you use a custom domain, update the URLs in `robots.txt` and `sitemap.xml`.
+Live domain: https://customtentmakers.com (set in `CNAME`, `robots.txt`, `sitemap.xml` and the page meta tags).
