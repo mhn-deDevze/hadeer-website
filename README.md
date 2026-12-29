@@ -1,11 +1,25 @@
-# مؤسسه العنزي بيوت شعر خيام مظلات
+# مؤسسه العنزي بيوت شعر خيام مظلات — customtentmakers.com
 
-Static website for an awning and tent supplier in Riyadh (بيوت شعر، خيام ملكية، مظلات، سواتر، عوازل، مشبات).
+Multi-page Arabic (RTL) website for a tent, awning and bait al-sha'ar workshop in Riyadh.
 
-- `index.html` – the full one-page site (Arabic, RTL)
-- `assets/css/style.css` – styles (goat-hair and Sadu palette)
-- `assets/js/main.js` – mobile menu, gallery lightbox, live opening hours
-- `assets/img/`, `assets/video/` – project photos and videos
+## Pages
+- `index.html` – home
+- `about.html` – من نحن
+- `services.html` – all services
+- `bait-shaar.html`, `royal-tents.html`, `car-shades.html`, `screens.html`, `insulation.html`, `fireplaces.html` – one page per service
+- `gallery.html` – filterable photo gallery with lightbox, plus videos
+- `contact.html` – quote form (opens WhatsApp with a ready message), hours, contact details
+- `404.html`
 
-No build step: open `index.html` or host the folder on any static host (GitHub Pages, Netlify, etc.).
-Live domain: https://customtentmakers.com (set in `CNAME`, `robots.txt`, `sitemap.xml` and the page meta tags).
+## Editing
+All pages are generated from `tools/build.py` (shared header, footer, content and SEO data).
+Edit the content there, then run:
+
+```
+python3 tools/build.py
+```
+
+Styles: `assets/css/style.css` · Scripts: `assets/js/main.js` · Fonts are self-hosted in `assets/fonts/` (Noto Kufi Arabic + IBM Plex Sans Arabic).
+
+## Hosting
+Static site, no build server needed. `CNAME` points GitHub Pages at customtentmakers.com.
