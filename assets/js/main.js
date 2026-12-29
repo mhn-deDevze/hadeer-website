@@ -5,42 +5,71 @@
   // ---- mobile menu
   var menuBtn = document.querySelector(".menu-btn");
   var nav = document.getElementById("site-nav");
+  var header = document.querySelector(".header");
+  var desktop = window.matchMedia("(min-width: 1061px)");
   function setMenu(open) {
+    if (!nav) return;
+    if (open) nav.style.setProperty("--nav-top", Math.max(0, header.getBoundingClientRect().bottom) + "px");
     nav.classList.toggle("open", open);
     body.classList.toggle("menu-open", open);
     menuBtn.setAttribute("aria-expanded", open);
     menuBtn.setAttribute("aria-label", open ? "إغلاق القائمة" : "فتح القائمة");
     menuBtn.innerHTML = '<svg aria-hidden="true"><use href="#i-' + (open ? "close" : "menu") + '"/></svg>';
+    if (!open) closeAll();
   }
   if (menuBtn && nav) {
     menuBtn.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
+    desktop.addEventListener("change", function (e) { if (e.matches) setMenu(false); });
   }
 
-  // ---- services dropdown (click for touch + keyboard; hover handled in CSS)
-  document.querySelectorAll(".has-dropdown").forEach(function (li) {
-    var btn = li.querySelector(".nav-toggle");
+  // ---- services dropdown: one source of truth, the .open class
+  var drops = Array.prototype.slice.call(document.querySelectorAll(".has-dropdown"));
+  function setDrop(li, open) {
+    li.classList.toggle("open", open);
+    li.querySelector(".nav-toggle").setAttribute("aria-expanded", open);
+  }
+  function closeAll(except) { drops.forEach(function (li) { if (li !== except) setDrop(li, false); }); }
+  drops.forEach(function (li) {
+    var btn = li.querySelector(".nav-toggle"), timer, hoverAt = 0;
     btn.addEventListener("click", function (e) {
       e.stopPropagation();
+      // a click that lands just after hover opened the menu should keep it open, not toggle it shut
+      if (li.classList.contains("open") && Date.now() - hoverAt < 600) return;
       var open = !li.classList.contains("open");
-      li.classList.toggle("open", open);
-      btn.setAttribute("aria-expanded", open);
+      closeAll(li);
+      setDrop(li, open);
+    });
+    // hover opens on desktop mouse only; a short delay stops it closing while the pointer crosses the gap
+    li.addEventListener("pointerenter", function (e) {
+      if (e.pointerType !== "mouse" || !desktop.matches) return;
+      clearTimeout(timer); closeAll(li);
+      if (!li.classList.contains("open")) { hoverAt = Date.now(); setDrop(li, true); }
+    });
+    li.addEventListener("pointerleave", function (e) {
+      if (e.pointerType !== "mouse" || !desktop.matches) return;
+      timer = setTimeout(function () { setDrop(li, false); }, 180);
+    });
+    // keyboard: leaving the menu with Tab closes it
+    li.addEventListener("focusout", function (e) {
+      if (desktop.matches && !li.contains(e.relatedTarget)) setDrop(li, false);
+    });
+    li.querySelector(".dropdown").addEventListener("keydown", function (e) {
+      var links = Array.prototype.slice.call(li.querySelectorAll(".dropdown a")), i = links.indexOf(document.activeElement);
+      if (e.key === "ArrowDown") { e.preventDefault(); links[(i + 1) % links.length].focus(); }
+      if (e.key === "ArrowUp") { e.preventDefault(); links[(i - 1 + links.length) % links.length].focus(); }
+    });
+    btn.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown") { e.preventDefault(); setDrop(li, true); li.querySelector(".dropdown a").focus(); }
     });
   });
   document.addEventListener("click", function (e) {
-    document.querySelectorAll(".has-dropdown.open").forEach(function (li) {
-      if (!li.contains(e.target) && !(nav && nav.classList.contains("open"))) {
-        li.classList.remove("open");
-        li.querySelector(".nav-toggle").setAttribute("aria-expanded", "false");
-      }
-    });
+    if (!e.target.closest(".has-dropdown") && desktop.matches) closeAll();
   });
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
+    var openLi = drops.filter(function (li) { return li.classList.contains("open"); })[0];
+    if (openLi) { setDrop(openLi, false); openLi.querySelector(".nav-toggle").focus(); return; }
     if (nav && nav.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
-    document.querySelectorAll(".has-dropdown.open").forEach(function (li) {
-      li.classList.remove("open");
-      li.querySelector(".nav-toggle").setAttribute("aria-expanded", "false");
-    });
   });
 
   // ---- gallery filter
