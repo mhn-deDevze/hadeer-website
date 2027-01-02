@@ -136,7 +136,7 @@
       if (v("area")) lines.push("الحي: " + v("area"));
       if (v("size")) lines.push("المقاس التقريبي: " + v("size"));
       if (v("notes")) lines.push("تفاصيل: " + v("notes"));
-      window.open("https://wa.me/966570997204?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+      window.open("https://wa.me/966551600310?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
     });
     form.addEventListener("input", function (e) {
       var f = e.target.closest(".field");

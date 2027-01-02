@@ -13,9 +13,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOMAIN = "https://customtentmakers.com"
 NAME = "مؤسسه العنزي"
 FULL_NAME = "مؤسسه العنزي بيوت شعر خيام مظلات"
-PHONE_INTL = "+966570997204"
-PHONE_SHOW = "057 099 7204"
-WA = "https://wa.me/966570997204"
+PHONE_INTL = "+966551600310"
+PHONE_SHOW = "055 160 0310"
+WA = "https://wa.me/966551600310"
 IG = "https://www.instagram.com/shanisha542"
 IG_HANDLE = "@shanisha542"
 
@@ -536,7 +536,7 @@ def build_home():
 
 {cta()}"""
     page("index.html", f"{NAME} | بيوت شعر وخيام ومظلات في الرياض – {PHONE_SHOW}",
-         "مؤسسه العنزي في الرياض: تفصيل وتركيب بيوت الشعر والخيام الملكية والمظلات والبرجولات والسواتر والعوازل والمشبات منذ 2012. اتصل 0570997204.",
+         "مؤسسه العنزي في الرياض: تفصيل وتركيب بيوت الشعر والخيام الملكية والمظلات والبرجولات والسواتر والعوازل والمشبات منذ 2012. اتصل 0551600310.",
          body, schema=[faq_schema(GENERAL_FAQ)])
 
 
@@ -786,7 +786,7 @@ def build_contact():
   </div>
 </section>"""
     page("contact.html", f"تواصل معنا | اطلب عرض سعر – {PHONE_SHOW} | {NAME}",
-         "اطلب عرض سعر من مؤسسه العنزي لبيوت الشعر والخيام والمظلات في الرياض. اتصل أو راسلنا على الواتساب 0570997204، يوميًا 9 ص – 5 م.",
+         "اطلب عرض سعر من مؤسسه العنزي لبيوت الشعر والخيام والمظلات في الرياض. اتصل أو راسلنا على الواتساب 0551600310، يوميًا 9 ص – 5 م.",
          body, og_img="glass-tent-night", schema=[faq_schema(GENERAL_FAQ)],
          crumbs=[("index.html", "الرئيسية"), ("contact.html", "تواصل معنا")])
 
