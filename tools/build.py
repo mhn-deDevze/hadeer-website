@@ -27,30 +27,37 @@ def wa_link(text):
 # ------------------------------------------------------------------ images
 IMG = {
     "black-hair-tent": ("بيت شعر أسود بواجهات زجاجية", 1152, 864),
-    "striped-tent": ("بيت شعر مخطط بالأبيض والأسود في البر", 1400, 620),
-    "majlis-interior-stripes": ("مجلس من الداخل بتشطيب مخطط وإضاءة سقف", 1050, 1400),
-    "majlis-interior-red": ("مجلس داخلي بجدران حمراء وإضاءة مخفية", 1050, 1400),
-    "royal-tent-night": ("خيمة ملكية بثلاث قمم مضاءة ليلًا", 1093, 1400),
+    "striped-tent": ("بيت شعر مخطط بالأبيض والأسود في البر", 1600, 709),
+    "majlis-interior-stripes": ("مجلس من الداخل بتشطيب مخطط وإضاءة سقف", 1200, 1600),
+    "majlis-interior-red": ("مجلس داخلي بجدران حمراء وإضاءة مخفية", 1200, 1600),
+    "royal-tent-night": ("خيمة ملكية بثلاث قمم مضاءة ليلًا", 1180, 1511),
     "royal-tent-entrance": ("مدخل خيمة ملكية بقمم بيضاء وممر مضاء", 1170, 1108),
     "glass-tent-night": ("خيمة ملكية بواجهات زجاجية مضاءة ليلًا", 1170, 855),
-    "tent-night": ("خيمة بثلاث قمم في حديقة ليلًا", 1129, 1400),
-    "modern-tent-dusk": ("خيمة حديثة بجوار فيلا وقت الغروب", 1400, 788),
+    "tent-night": ("خيمة بثلاث قمم في حديقة ليلًا", 1206, 1496),
+    "modern-tent-dusk": ("خيمة حديثة بجوار فيلا وقت الغروب", 1600, 900),
     "desert-tent": ("خيمة في البر بواجهات زجاجية", 1170, 866),
-    "glass-tent-garden": ("خيمة زجاجية على العشب", 787, 1400),
-    "tent-palms": ("خيمة استراحة بين النخيل", 1400, 1050),
-    "tent-villa-yard": ("خيمة أثناء التركيب في فناء فيلا", 1400, 1055),
+    "glass-tent-garden": ("خيمة زجاجية على العشب", 900, 1600),
+    "tent-palms": ("خيمة استراحة بين النخيل", 1600, 1200),
+    "tent-villa-yard": ("خيمة أثناء التركيب في فناء فيلا", 1600, 1206),
     "car-parking-shade": ("مظلة مواقف سيارات بهيكل حديد", 1080, 1080),
     "car-shade-villa": ("مظلة سيارة أمام مبنى سكني", 1080, 1080),
     "pergola-shades": ("مظلات وبرجولات على سطح مبنى", 1080, 1080),
+    "farm-tent": ("خيمة منتهية التركيب في مزرعة بين النخيل", 1200, 1600),
+    "majlis-interior-lit": ("مجلس داخلي بإضاءة سقف وجدران بالأحمر والبيج", 1200, 1600),
+    "striped-tent-garden": ("خيمة مخططة بواجهات زجاجية في حديقة", 720, 1280),
+    "royal-striped-tent": ("خيمة ملكية بجوانب مخططة وقمم ذهبية", 1600, 709),
 }
+IMG2X = {"tent-villa-yard": [2600, 1960], "desert-tent": [2340, 1732], "royal-tent-entrance": [2340, 2216], "glass-tent-garden": [1462, 2600], "majlis-interior-red": [1950, 2600], "striped-tent": [2600, 1152], "majlis-interior-stripes": [1950, 2600], "car-parking-shade": [2160, 2160], "car-shade-villa": [2160, 2160], "pergola-shades": [2160, 2160], "tent-palms": [2600, 1950], "black-hair-tent": [2304, 1728], "tent-night": [2096, 2600], "royal-tent-night": [2030, 2600], "modern-tent-dusk": [2600, 1462], "glass-tent-night": [2340, 1710], "farm-tent": [1950, 2600], "majlis-interior-lit": [1950, 2600], "striped-tent-garden": [1440, 2560], "royal-striped-tent": [2600, 1152]}
 
 
-def img(key, cls="", lazy=True, alt=None, sizes=None):
+def img(key, cls="", lazy=True, alt=None, sizes="(max-width: 760px) 100vw, 50vw"):
     a, w, h = IMG[key]
     alt = a if alt is None else alt
     c = f' class="{cls}"' if cls else ""
     l = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
-    return f'<img{c} src="assets/img/{key}.webp" alt="{alt}" width="{w}" height="{h}"{l}>'
+    w2 = IMG2X[key][0]
+    srcset = f'assets/img/{key}.webp {w}w, assets/img/{key}@2x.webp {w2}w'
+    return f'<img{c} src="assets/img/{key}.webp" srcset="{srcset}" sizes="{sizes}" alt="{alt}" width="{w}" height="{h}"{l}>'
 
 
 # ------------------------------------------------------------------ icons
@@ -77,7 +84,7 @@ def ic(name):
 # ------------------------------------------------------------------ services
 SERVICES = [
     {
-        "slug": "bait-shaar", "name": "بيوت الشعر", "img": "black-hair-tent",
+        "slug": "bait-shaar", "hero": "striped-tent", "name": "بيوت الشعر", "img": "black-hair-tent",
         "short": "بيوت شعر بالطابع النجدي الأصيل، تُفصَّل بالمقاس والقماش الذي تختاره.",
         "title": "تفصيل وتركيب بيوت الشعر في الرياض",
         "lede": "بيت شعر بالطابع الأصيل لاستراحتك أو حديقة بيتك أو مخيمك، نفصّله بالمقاس والقماش واللون الذي تختاره، ونركّبه في موقعك.",
@@ -92,7 +99,7 @@ SERVICES = [
             ("بيوت شعر بواجهات زجاجية", "واجهات وأبواب زجاج للإضاءة وحماية من الغبار."),
         ],
         "options": ["شعر طبيعي", "شعر صناعي", "قماش سدو للداخل", "واجهات زجاجية", "إضاءة", "عزل حراري ومائي", "مشب داخلي"],
-        "photos": ["black-hair-tent", "striped-tent", "majlis-interior-stripes"],
+        "photos": ["black-hair-tent", "striped-tent-garden", "majlis-interior-stripes"],
         "faq": [
             ("هل يمكن تفصيل بيت الشعر بمقاس خاص؟", "نعم، كل بيوت الشعر تُفصَّل بالمقاس بعد معاينة الموقع، بالطول والعرض والارتفاع الذي يناسب المكان."),
             ("هل يمكن إضافة مشب داخل بيت الشعر؟", "نعم، ننفّذ مشبات من الرخام أو الطوب الأحمر داخل بيوت الشعر والمجالس."),
@@ -100,7 +107,7 @@ SERVICES = [
         ],
     },
     {
-        "slug": "royal-tents", "name": "الخيام الملكية والعادية", "img": "royal-tent-entrance",
+        "slug": "royal-tents", "hero": "tent-villa-yard", "name": "الخيام الملكية والعادية", "img": "royal-striped-tent",
         "short": "خيام ملكية بقمم مدببة وواجهات زجاجية وإضاءة، وخيام عادية للمناسبات.",
         "title": "تفصيل وتركيب الخيام الملكية والعادية في الرياض",
         "lede": "خيام ملكية بقمم مدببة وواجهات زجاجية وتجهيز داخلي كامل، وخيام عادية للمناسبات والاستخدام اليومي، بأي مقاس تحتاجه.",
@@ -115,7 +122,7 @@ SERVICES = [
             ("خيام عادية ومناسبات", "خيام عملية للمناسبات والاستخدام اليومي."),
         ],
         "options": ["قماش PVC", "واجهات زجاجية", "أبواب زجاج", "إضاءة داخلية وخارجية", "أسقف جبس وإضاءة", "عزل حراري", "تشطيب داخلي"],
-        "photos": ["royal-tent-night", "glass-tent-night", "modern-tent-dusk"],
+        "photos": ["royal-striped-tent", "modern-tent-dusk", "tent-palms"],
         "faq": [
             ("ما الفرق بين الخيمة الملكية والعادية؟", "الخيمة الملكية تتميز بالقمم المدببة والواجهات الزجاجية والتشطيب الداخلي، وتُستخدم مجلسًا دائمًا. الخيمة العادية أبسط وتناسب المناسبات والاستخدام المؤقت."),
             ("هل تشمل الخيمة الملكية الإضاءة والتشطيب؟", "يمكن ذلك، نحدد معك عند المعاينة ما تحتاجه من إضاءة وأسقف وتشطيب داخلي."),
@@ -123,7 +130,7 @@ SERVICES = [
         ],
     },
     {
-        "slug": "car-shades", "name": "مظلات السيارات والبرجولات", "img": "car-parking-shade",
+        "slug": "car-shades", "hero": "car-parking-shade", "name": "مظلات السيارات والبرجولات", "img": "car-parking-shade",
         "short": "مظلات مواقف للمنازل والشركات، وبرجولات للحدائق والأسطح.",
         "title": "مظلات سيارات وبرجولات في الرياض",
         "lede": "مظلات مواقف للمنازل والمباني والشركات، وبرجولات وجلسات للحدائق والأسطح، بهياكل حديد متينة وأقمشة تتحمل شمس الرياض.",
@@ -146,7 +153,7 @@ SERVICES = [
         ],
     },
     {
-        "slug": "screens", "name": "السواتر الحديد والشينكو", "img": "tent-villa-yard",
+        "slug": "screens", "hero": "farm-tent", "name": "السواتر الحديد والشينكو", "img": "tent-villa-yard",
         "short": "سواتر للفلل والأسطح والمزارع من الحديد أو الشينكو.",
         "title": "تركيب سواتر حديد وشينكو في الرياض",
         "lede": "سواتر للفلل والأسطح والاستراحات والمزارع، من الحديد أو الشينكو، بالارتفاع واللون الذي يناسب المكان.",
@@ -161,14 +168,14 @@ SERVICES = [
             ("سواتر الشينكو", "ألواح خفيفة ومتينة بألوان متعددة."),
         ],
         "options": ["سواتر حديد", "سواتر شينكو", "ارتفاعات حسب الطلب", "ألوان متعددة"],
-        "photos": ["tent-villa-yard", "striped-tent", "modern-tent-dusk"],
+        "photos": ["tent-villa-yard", "farm-tent", "striped-tent"],
         "faq": [
             ("ما الفرق بين ساتر الحديد والشينكو؟", "ساتر الحديد يعتمد على هيكل وألواح حديد بتصاميم مختلفة، والشينكو ألواح معدنية مضلعة أخف وأسرع في التركيب. نساعدك في اختيار الأنسب لمكانك."),
             ("هل يمكن تركيب الساتر فوق السور الموجود؟", "نعم، نركّب السواتر فوق الأسوار لرفع ارتفاعها."),
         ],
     },
     {
-        "slug": "insulation", "name": "العوازل الحرارية والمائية", "img": "majlis-interior-stripes",
+        "slug": "insulation", "hero": "majlis-interior-lit", "name": "العوازل الحرارية والمائية", "img": "majlis-interior-stripes",
         "short": "عزل للخيام والمجالس والأسطح من حرارة الصيف وأمطار الشتاء.",
         "title": "العوازل الحرارية والمائية للخيام والمجالس في الرياض",
         "lede": "عزل حراري يخفف حرارة الصيف، وعزل مائي يمنع تسرب مياه الأمطار، للخيام وبيوت الشعر والمجالس والأسطح.",
@@ -183,14 +190,14 @@ SERVICES = [
             ("عزل الأسطح", "حماية الأسطح من الحرارة والمياه."),
         ],
         "options": ["عزل حراري", "عزل مائي", "للخيام الجديدة والقائمة", "لبيوت الشعر والمجالس"],
-        "photos": ["majlis-interior-stripes", "majlis-interior-red", "glass-tent-night"],
+        "photos": ["majlis-interior-lit", "majlis-interior-stripes", "majlis-interior-red"],
         "faq": [
             ("هل يمكن عزل خيمة قائمة؟", "نعم، نعاين الخيمة أولًا ثم نحدد نوع العزل المناسب وطريقة تركيبه."),
             ("هل العزل الحراري مفيد في الشتاء أيضًا؟", "نعم، يساعد العزل على الحفاظ على حرارة المكان في الشتاء، ومع العزل المائي يحمي من الأمطار."),
         ],
     },
     {
-        "slug": "fireplaces", "name": "المشبات", "img": "majlis-interior-red",
+        "slug": "fireplaces", "hero": "majlis-interior-red", "name": "المشبات", "img": "majlis-interior-red",
         "short": "مشبات من الرخام والطوب الأحمر للمجالس وبيوت الشعر.",
         "title": "تصميم وتنفيذ المشبات في الرياض",
         "lede": "مشبات من الرخام والطوب الأحمر للمجالس وبيوت الشعر والخيام، بتصاميم تقليدية وحديثة تكمل جلسة الشتاء.",
@@ -205,7 +212,7 @@ SERVICES = [
             ("مشبات للمجالس والملاحق", "مشبات ثابتة بتصاميم حسب الطلب."),
         ],
         "options": ["رخام", "طوب أحمر", "تصاميم تقليدية", "تصاميم حديثة", "مقاسات حسب الطلب"],
-        "photos": ["majlis-interior-red", "majlis-interior-stripes", "black-hair-tent"],
+        "photos": ["majlis-interior-red", "majlis-interior-lit", "black-hair-tent"],
         "faq": [
             ("هل يمكن تنفيذ المشب داخل خيمة؟", "نعم، ننفّذ المشبات داخل بيوت الشعر والخيام والمجالس مع مراعاة التهوية."),
             ("أيهما أفضل، الرخام أم الطوب الأحمر؟", "يعتمد على ذوقك وطابع المجلس: الرخام أنسب للتصاميم الحديثة، والطوب الأحمر يعطي طابعًا تقليديًا."),
@@ -311,7 +318,7 @@ SCHEMA_BUSINESS = {
     "description": "متخصصون في تفصيل وتركيب بيوت الشعر، الخيام الملكية والعادية، والمظلات في الرياض، مع العوازل الحرارية والمائية، السواتر الحديدية وشينكو، مظلات مواقف السيارات والبرجولات، والمشبات المصنوعة من الرخام والطوب الأحمر.",
     "telephone": PHONE_INTL,
     "foundingDate": "2012-11-17",
-    "image": f"{DOMAIN}/assets/img/royal-tent-night.webp",
+    "image": f"{DOMAIN}/assets/img/modern-tent-dusk.webp",
     "logo": f"{DOMAIN}/assets/img/logo.svg",
     "areaServed": {"@type": "City", "name": "الرياض"},
     "address": {"@type": "PostalAddress", "addressLocality": "الرياض", "addressCountry": "SA"},
@@ -325,7 +332,7 @@ SCHEMA_BUSINESS = {
 }
 
 
-def page(filename, title, desc, body, og_img="royal-tent-night", schema=None, crumbs=None):
+def page(filename, title, desc, body, og_img="modern-tent-dusk", schema=None, crumbs=None):
     url = f"{DOMAIN}/" if filename == "index.html" else f"{DOMAIN}/{filename}"
     schemas = [SCHEMA_BUSINESS] + (schema or [])
     if crumbs:
@@ -405,7 +412,7 @@ def page_hero(title, lede, image, crumbs, buttons=True, stone=False):
       <a class="btn btn-ghost" href="{wa_link("السلام عليكم، أرغب في عرض سعر: " + title)}" target="_blank" rel="noopener">{ic("wa")}اطلب عرض سعر بالواتساب</a>
     </div>"""
     return f"""<section class="page-hero">
-  <div class="hero-media">{img(image, lazy=False, alt="")}</div>
+  <div class="hero-media">{img(image, lazy=False, alt="", sizes="100vw")}</div>
   <div class="wrap">
     <ol class="crumbs" aria-label="مسار التنقل">{cr}</ol>
     <h1>{title}</h1>
@@ -426,7 +433,7 @@ STEPS = """<ol class="steps{cls}">
 
 def tile(s, cls=""):
     return f"""<a class="tile {cls}" href="{s['slug']}.html">
-      {img(s['img'], alt='')}
+      {img(s['img'], alt='', sizes='(max-width: 560px) 100vw, (max-width: 960px) 50vw, 50vw')}
       <div class="tile-body"><h3>{s['name']}</h3><p>{s['short']}</p><span class="go">تفاصيل الخدمة</span></div>
     </a>"""
 
@@ -435,7 +442,7 @@ def tile(s, cls=""):
 def build_home():
     s = SVC
     body = f"""<section class="hero">
-  <div class="hero-media">{img("glass-tent-night", lazy=False, alt="")}</div>
+  <div class="hero-media">{img("modern-tent-dusk", lazy=False, alt="", sizes="100vw")}</div>
   <div class="wrap">
     <div class="hero-content">
       <h1>بيوت شعر وخيام ومظلات تُفصَّل على مقاسك في الرياض</h1>
@@ -483,7 +490,7 @@ def build_home():
 <section class="section bg-stone" aria-labelledby="about-h">
   <div class="wrap split">
     <div class="split-media">
-      {img("royal-tent-entrance")}
+      {img("tent-palms")}
       <span class="frame" aria-hidden="true"></span>
       <div class="badge"><strong>2012</strong><span>سنة التأسيس في الرياض</span></div>
     </div>
@@ -514,11 +521,11 @@ def build_home():
       <a class="link-more" href="gallery.html">شاهد كل الأعمال</a>
     </div>
     <div class="mosaic">
-      <a href="gallery.html">{img("royal-tent-night")}<span>خيمة ملكية</span></a>
-      <a href="gallery.html">{img("desert-tent")}<span>خيمة برية</span></a>
+      <a href="gallery.html">{img("farm-tent")}<span>خيمة مزرعة</span></a>
+      <a href="gallery.html">{img("royal-striped-tent", sizes="(max-width: 860px) 50vw, 25vw")}<span>خيمة ملكية</span></a>
       <a href="gallery.html">{img("black-hair-tent")}<span>بيت شعر</span></a>
       <a href="gallery.html">{img("pergola-shades")}<span>مظلات وبرجولات</span></a>
-      <a href="gallery.html">{img("modern-tent-dusk")}<span>خيمة فيلا</span></a>
+      <a href="gallery.html">{img("tent-villa-yard", sizes="(max-width: 860px) 50vw, 25vw")}<span>خيمة بقمم متعددة</span></a>
     </div>
   </div>
 </section>
@@ -542,7 +549,7 @@ def build_home():
 
 def build_services():
     rows = "".join(tile(s) for s in SERVICES)
-    body = f"""{page_hero("خدماتنا", "كل ما نفصّله ونركّبه في الرياض، بجميع الأشكال والمقاسات حسب الطلب.", "glass-tent-night", [("index.html", "الرئيسية"), ("services.html", "خدماتنا")])}
+    body = f"""{page_hero("خدماتنا", "كل ما نفصّله ونركّبه في الرياض، بجميع الأشكال والمقاسات حسب الطلب.", "tent-palms", [("index.html", "الرئيسية"), ("services.html", "خدماتنا")])}
 <section class="section">
   <div class="wrap">
     <div class="head"><div><h2>اختر الخدمة</h2><p>اضغط على أي خدمة لتعرف تفاصيلها وأنواعها والخيارات المتاحة.</p></div></div>
@@ -558,20 +565,20 @@ def build_services():
 {cta()}"""
     page("services.html", f"خدماتنا | بيوت شعر وخيام ومظلات وسواتر في الرياض – {NAME}",
          "خدمات مؤسسه العنزي في الرياض: بيوت الشعر، الخيام الملكية والعادية، مظلات السيارات والبرجولات، السواتر الحديد والشينكو، العوازل، والمشبات.",
-         body, og_img="glass-tent-night", crumbs=[("index.html", "الرئيسية"), ("services.html", "خدماتنا")])
+         body, og_img="tent-palms", crumbs=[("index.html", "الرئيسية"), ("services.html", "خدماتنا")])
 
 
 def build_service(s):
     crumbs = [("index.html", "الرئيسية"), ("services.html", "خدماتنا"), (s["slug"] + ".html", s["name"])]
     types = "".join(f"<li><div><h3>{t}</h3><p>{d}</p></div></li>" for t, d in s["types"])
     chips = "".join(f"<li>{o}</li>" for o in s["options"])
-    photos = "".join(img(p) for p in s["photos"])
+    photos = "".join(img(p, sizes="(max-width: 700px) 50vw, 33vw") for p in s["photos"])
     others = "".join(
         f'<a class="svc-link" href="{o["slug"]}.html">{img(o["img"], alt="")}<b>{o["name"]}</b></a>'
         for o in SERVICES if o["slug"] != s["slug"])
     intro_p = "".join(f"<p>{p}</p>" for p in s["intro"])
     second = s["photos"][1] if s["photos"][0] == s["img"] else s["photos"][0]
-    body = f"""{page_hero(s["title"], s["lede"], s["img"], crumbs)}
+    body = f"""{page_hero(s["title"], s["lede"], s.get("hero", s["img"]), crumbs)}
 
 <section class="section">
   <div class="wrap split">
@@ -629,11 +636,14 @@ def build_service(s):
 
 
 GALLERY = [
+    ("modern-tent-dusk", "tents", "خيمة فيلا"), ("royal-striped-tent", "tents", "خيمة ملكية مخططة"),
+    ("farm-tent", "tents", "خيمة مزرعة"), ("majlis-interior-lit", "interiors", "تجهيز مجلس وإضاءة"),
+    ("striped-tent-garden", "shaar", "خيمة مخططة في حديقة"),
     ("royal-tent-night", "tents", "خيمة ملكية"), ("glass-tent-night", "tents", "خيمة ملكية زجاجية"),
     ("black-hair-tent", "shaar", "بيت شعر"), ("desert-tent", "tents", "خيمة برية"),
     ("car-parking-shade", "shades", "مظلة مواقف"), ("striped-tent", "shaar", "بيت شعر مخطط"),
     ("royal-tent-entrance", "tents", "مدخل خيمة ملكية"), ("pergola-shades", "shades", "مظلات وبرجولات"),
-    ("majlis-interior-red", "interiors", "تجهيز مجلس"), ("modern-tent-dusk", "tents", "خيمة فيلا"),
+    ("majlis-interior-red", "interiors", "تجهيز مجلس"),
     ("tent-night", "tents", "خيمة حديقة"), ("car-shade-villa", "shades", "مظلة سيارة"),
     ("majlis-interior-stripes", "interiors", "تشطيب داخلي"), ("tent-palms", "tents", "خيمة استراحة"),
     ("glass-tent-garden", "tents", "خيمة زجاجية"), ("tent-villa-yard", "tents", "أثناء التركيب"),
@@ -644,9 +654,9 @@ def build_gallery():
     cats = [("all", "الكل"), ("tents", "الخيام"), ("shaar", "بيوت الشعر"), ("shades", "المظلات"), ("interiors", "التجهيز الداخلي")]
     filters = "".join(f'<button type="button" data-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">{v}</button>' for k, v in cats)
     items = "".join(
-        f'<button class="item" type="button" data-cat="{c}" data-full="assets/img/{k}.webp" aria-label="عرض صورة: {IMG[k][0]}">{img(k)}<span>{lbl}</span></button>'
+        f'<button class="item" type="button" data-cat="{c}" data-full="assets/img/{k}@2x.webp" aria-label="عرض صورة: {IMG[k][0]}">{img(k, sizes="(max-width: 600px) 50vw, 33vw")}<span>{lbl}</span></button>'
         for k, c, lbl in GALLERY)
-    body = f"""{page_hero("أعمالنا", "صور وفيديوهات من خيام وبيوت شعر ومظلات نفّذناها في الرياض. اضغط على أي صورة لعرضها بحجم أكبر.", "desert-tent", [("index.html", "الرئيسية"), ("gallery.html", "أعمالنا")], buttons=False)}
+    body = f"""{page_hero("أعمالنا", "صور وفيديوهات من خيام وبيوت شعر ومظلات نفّذناها في الرياض. اضغط على أي صورة لعرضها بحجم أكبر.", "tent-villa-yard", [("index.html", "الرئيسية"), ("gallery.html", "أعمالنا")], buttons=False)}
 <section class="section">
   <div class="wrap">
     <div class="filters" role="group" aria-label="تصفية الأعمال">{filters}</div>
@@ -672,11 +682,11 @@ def build_gallery():
 </dialog>"""
     page("gallery.html", f"أعمالنا | صور خيام وبيوت شعر ومظلات في الرياض – {NAME}",
          "صور وفيديوهات من أعمال مؤسسه العنزي: خيام ملكية، بيوت شعر، مظلات سيارات وبرجولات، وتجهيز مجالس في الرياض.",
-         body, og_img="desert-tent", crumbs=[("index.html", "الرئيسية"), ("gallery.html", "أعمالنا")])
+         body, og_img="tent-villa-yard", crumbs=[("index.html", "الرئيسية"), ("gallery.html", "أعمالنا")])
 
 
 def build_about():
-    body = f"""{page_hero("من نحن", f"{NAME}، ورشة سعودية في الرياض متخصصة في تفصيل وتركيب بيوت الشعر والخيام والمظلات منذ 2012.", "tent-palms", [("index.html", "الرئيسية"), ("about.html", "من نحن")], buttons=False)}
+    body = f"""{page_hero("من نحن", f"{NAME}، ورشة سعودية في الرياض متخصصة في تفصيل وتركيب بيوت الشعر والخيام والمظلات منذ 2012.", "royal-striped-tent", [("index.html", "الرئيسية"), ("about.html", "من نحن")], buttons=False)}
 <section class="section">
   <div class="wrap split">
     <div>
@@ -684,7 +694,7 @@ def build_about():
       <p>بدأنا العمل في الرياض في 17 نوفمبر 2012، بتفصيل بيوت الشعر والخيام لأهل المدينة واستراحاتها. ومع السنوات توسعت أعمالنا لتشمل الخيام الملكية ومظلات مواقف السيارات والبرجولات والسواتر والعوازل والمشبات.</p>
       <p>ننفّذ جميع الأشكال والمقاسات حسب الطلب، ونحرص على سرعة التنفيذ وأعلى معايير الجودة، ونتشرف بخدمتكم.</p>
     </div>
-    <div class="split-media">{img("royal-tent-night")}<span class="frame" aria-hidden="true"></span><div class="badge"><strong>2012</strong><span>سنة التأسيس</span></div></div>
+    <div class="split-media">{img("farm-tent")}<span class="frame" aria-hidden="true"></span><div class="badge"><strong>2012</strong><span>سنة التأسيس</span></div></div>
   </div>
 </section>
 
@@ -719,21 +729,21 @@ def build_about():
           <li>لا تتوفر دورة مياه مهيأة للكراسي المتحركة</li>
         </ul>
       </div>
-      <div class="photo-row two">{img("glass-tent-garden")}{img("tent-night")}</div>
+      <div class="photo-row two">{img("glass-tent-garden", sizes="(max-width: 700px) 50vw, 25vw")}{img("striped-tent-garden", sizes="(max-width: 700px) 50vw, 25vw")}</div>
     </div>
   </div>
 </section>
 {cta()}"""
     page("about.html", f"من نحن | {NAME} للخيام والمظلات في الرياض منذ 2012",
          "تعرّف على مؤسسه العنزي: ورشة في الرياض متخصصة في تفصيل وتركيب بيوت الشعر والخيام والمظلات منذ 17 نوفمبر 2012.",
-         body, og_img="tent-palms", crumbs=[("index.html", "الرئيسية"), ("about.html", "من نحن")])
+         body, og_img="royal-striped-tent", crumbs=[("index.html", "الرئيسية"), ("about.html", "من نحن")])
 
 
 def build_contact():
     opts = "".join(f'<option value="{s["name"]}">{s["name"]}</option>' for s in SERVICES)
     days = [(6, "السبت"), (0, "الأحد"), (1, "الاثنين"), (2, "الثلاثاء"), (3, "الأربعاء"), (4, "الخميس"), (5, "الجمعة")]
     rows = "".join(f'<tr data-day="{d}"><th scope="row">{n}</th><td>09:00 – 17:00</td></tr>' for d, n in days)
-    body = f"""{page_hero("تواصل معنا", "اطلب عرض سعر أو اسأل عن أي خدمة. نرد عليك على الهاتف والواتساب يوميًا من 9 صباحًا حتى 5 مساءً.", "glass-tent-night", [("index.html", "الرئيسية"), ("contact.html", "تواصل معنا")], buttons=False)}
+    body = f"""{page_hero("تواصل معنا", "اطلب عرض سعر أو اسأل عن أي خدمة. نرد عليك على الهاتف والواتساب يوميًا من 9 صباحًا حتى 5 مساءً.", "modern-tent-dusk", [("index.html", "الرئيسية"), ("contact.html", "تواصل معنا")], buttons=False)}
 <section class="section">
   <div class="wrap contact-layout">
     <form class="form" id="quote-form" novalidate>
@@ -787,7 +797,7 @@ def build_contact():
 </section>"""
     page("contact.html", f"تواصل معنا | اطلب عرض سعر – {PHONE_SHOW} | {NAME}",
          "اطلب عرض سعر من مؤسسه العنزي لبيوت الشعر والخيام والمظلات في الرياض. اتصل أو راسلنا على الواتساب 0551600310، يوميًا 9 ص – 5 م.",
-         body, og_img="glass-tent-night", schema=[faq_schema(GENERAL_FAQ)],
+         body, og_img="modern-tent-dusk", schema=[faq_schema(GENERAL_FAQ)],
          crumbs=[("index.html", "الرئيسية"), ("contact.html", "تواصل معنا")])
 
 
